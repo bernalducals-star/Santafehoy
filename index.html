@@ -334,6 +334,80 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .main { padding-bottom:5.5rem; }
 .fade-up { opacity:0; transform:translateY(14px); transition:opacity 0.4s ease,transform 0.4s ease; }
 .fade-up.in { opacity:1; transform:translateY(0); }
+
+/* Portada equilibrada y agenda compacta. */
+.hero{min-height:0;padding:1.8rem 1.25rem 1.5rem}
+.hero::before{pointer-events:none}
+.hero-inner{width:100%;max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;align-items:center;position:relative}
+.hero-content{min-width:0}
+.hero h1{font-size:clamp(2rem,7.8vw,3.65rem);line-height:1.08;max-width:630px;margin-bottom:.65rem}
+.hero-desc{max-width:440px;margin-bottom:1.05rem;color:#dae5dd;font-size:.88rem}
+.hero-pills{gap:.45rem}
+.hero-pills .pill{display:inline-flex;align-items:center;min-height:36px;padding:.4rem .75rem}
+.hero-photo{display:none;min-width:0;margin:0}
+.hero-photo picture{display:block}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:16px;background:#16412b}
+.hero-photo figcaption{font-size:.7rem;line-height:1.45;color:#f0f3e9;padding:.55rem .15rem 0}
+.hero-photo figcaption a{color:#f6d88a;text-decoration:underline;text-underline-offset:2px}
+.hero-photo figcaption a:focus-visible{outline:2px solid var(--dorado-claro);outline-offset:3px}
+.sfh-guide-box{margin-top:1rem;max-width:100%;padding:.8rem .95rem}
+.sfh-guide-box .sfh-guide-actions{margin:.45rem 0}
+.sfh-guide-box p{font-size:.78rem}
+.sfh-offline-page .hero h1,.sfh-offline-page .hero-photo{display:none!important}
+.sfh-offline-page .hero-inner{grid-template-columns:1fr}
+.sfh-offline-page .hero-content{max-width:560px;margin:auto;width:100%}
+@media(min-width:820px){
+  .hero{padding:1.65rem 1.6rem 1.45rem}
+  .hero-inner{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(1.6rem,3.2vw,3.5rem)}
+  .hero-photo{display:block}
+  .hero h1{font-size:clamp(2.45rem,3.85vw,3.55rem)}
+}
+@media(min-width:820px) and (max-width:1150px){
+  .hero{padding-block:1.05rem 1rem}
+  .hero h1{font-size:clamp(2rem,3.25vw,2.7rem);line-height:1.05;margin-bottom:.55rem}
+  .hero-desc{margin-bottom:.6rem}
+  .hero-pills .pill{font-size:.67rem;padding:.34rem .58rem;min-height:34px}
+  .sfh-guide-box{padding:.65rem .75rem;margin-top:.65rem}
+}
+@media(max-width:600px){
+  .hero{padding:1.15rem 1.05rem .9rem}
+  .hero h1{font-size:clamp(1.85rem,7.8vw,2.3rem);margin-bottom:.5rem}
+  .hero-desc{margin-bottom:.65rem;line-height:1.45}
+  .sfh-guide-box{padding:.55rem .75rem;margin-top:.65rem}
+  .sfh-guide-box p{margin:.2rem 0;line-height:1.4}
+  .hero-pills .pill{min-height:40px}
+}
+#eventos{max-width:1200px;margin-inline:auto;width:100%}
+#eventos .sec-header{gap:.8rem;align-items:flex-end}
+#eventos .agenda-editorial{margin-bottom:.65rem}
+#eventos .agenda-verified-grid{gap:.65rem;align-items:start}
+#eventos .agenda-verified-card{border-radius:12px;display:block;overflow:hidden}
+#eventos .agenda-verified-card .agenda-editorial-copy{padding:.75rem .9rem .25rem}
+#eventos .agenda-verified-card .agenda-editorial-copy h4{font-size:.98rem;margin:.16rem 0 .35rem}
+#eventos .agenda-verified-card .agenda-editorial-copy p{font-size:.78rem;line-height:1.45;margin:.23rem 0}
+#eventos .agenda-verified-card .agenda-editorial-card{display:grid;grid-template-columns:minmax(76px,126px) minmax(0,1fr);gap:.7rem;padding:.72rem .85rem .1rem;align-items:start}
+#eventos .agenda-verified-card .agenda-editorial-card .agenda-editorial-copy{padding:0}
+#eventos .agenda-thumb{margin:0;min-width:0}
+#eventos .agenda-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#edf1e9;border-radius:8px}
+#eventos .agenda-thumb figcaption{font-size:.6rem;color:#526359;line-height:1.2;margin:.28rem 0 0;overflow-wrap:anywhere}
+#eventos .agenda-editorial-read{font-size:.76rem;margin-top:.32rem;line-height:1.35}
+#eventos .agenda-sources{padding:.08rem .9rem .48rem;gap:.2rem .9rem}
+#eventos .agenda-sources a{min-height:32px}
+#eventos .agenda-verified-card:not(:has(.agenda-editorial-card)) .evento-tag::before{content:'🎨 ';font-size:.75rem}
+#eventos .agenda-verified-card[data-dates]:not(:has(.agenda-editorial-card)) .evento-tag::before{content:'♫ ';font-size:.85rem;font-weight:700}
+#eventos .agenda-verified-card:has(.agenda-editorial-card) .evento-tag::before{content:'● ';font-weight:700}
+@media(min-width:820px){
+  #eventos .agenda-verified-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  /* Avoid a vacant adjoining cell when the current filter has an odd number of visible cards. */
+  #eventos .agenda-verified-card:nth-child(odd of .agenda-verified-card:not([hidden])):last-child{grid-column:1/-1}
+}
+@media(max-width:819px){#eventos .agenda-verified-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:390px){
+  #eventos .agenda-verified-card .agenda-editorial-card{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:.57rem;padding:.65rem .68rem .1rem}
+  #eventos .agenda-verified-card .agenda-editorial-copy{padding:.7rem .75rem .22rem}
+  #eventos .agenda-sources{padding:.05rem .75rem .4rem}
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9801320510437563" crossorigin="anonymous"></script>
 </head>
@@ -419,8 +493,9 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-inner"><div class="hero-content">
     <div class="hero-eyebrow">La ciudad en tiempo real</div>
-    <h1>Todo lo que<br>pasa <em>hoy</em><br>en Santa Fe</h1>
+    <h1>Todo lo que pasa <em>hoy</em> en Santa Fe</h1>
     <p class="hero-desc">Eventos, excursiones y consejos honestos. La guía que los locales usarían.</p>
     <div class="hero-pills">
       <a href="#eventos" class="pill active">📅 Agenda</a>
@@ -448,6 +523,11 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       <p id="sfh-guide-status" role="status" aria-live="polite">Menos de 2 MB. La agenda, el clima, los mapas externos y WhatsApp necesitan internet.</p>
       <a id="sfh-guide-retry" class="pill" href="/" hidden>Volver a la web en vivo</a>
     </aside>
+  </div>
+    <figure class="hero-photo">
+      <picture><source media="(min-width: 820px)" srcset="/images/lugares/costanera-oeste-elgurucesar-2019.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1280" height="720" alt="Cartel de letras Santa Fe junto a la Costanera Oeste y el Puente Colgante" decoding="async" fetchpriority="high"></picture>
+      <figcaption>Costanera Oeste · Foto real, 06/08/2019 · <a href="https://commons.wikimedia.org/wiki/File:Santa_Fe,_Argentina_2019_(letras).jpg" target="_blank" rel="noopener noreferrer">ElGuruCesar / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · WebP sin recorte.</figcaption>
+    </figure></div>
   </section>
 
   <!-- CLIMA -->
@@ -497,9 +577,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <article class="agenda-verified-card" data-agenda-card data-cost="free" data-start="2026-12-06" data-end="2027-02-19" data-days="1,2,3,4,5" data-time="09:00–12:00" data-exclude="2026-12-31,2027-01-01">
       <div class="agenda-editorial-copy"><span class="evento-tag">Gratis · Muestra</span><h4>Río abajo</h4><p class="agenda-context">Hasta el 19 de febrero · lunes a viernes de 09:00–12:00</p><p>Casa Museo César López Claro · Piedras 7352</p><p>Exhibición de obras pictóricas y cerámicas del patrimonio local. Horario habitual; confirmar días especiales.</p></div><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/rio-abajo-muestra/" target="_blank" rel="noopener noreferrer">Ficha oficial ↗</a> <a href="https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/cesarlopezclaro/" target="_blank" rel="noopener noreferrer">Horario de la sala ↗</a></div></article>
 <article class="agenda-verified-card" data-agenda-card data-cost="free" data-dates="2027-01-06,2027-01-13,2027-01-20,2027-01-27" data-time="Desde las 20:30"><a class="agenda-editorial-card" href="/noticias/cine-bajo-las-estrellas-enero-2027">
-          <img src="/images/editorial/cine-verano-2027.webp" alt="Ilustración de cine al aire libre de noche" width="1279" height="720" loading="lazy" decoding="async">
+          <figure class="agenda-thumb"><img src="/images/editorial/cine-verano-2027.webp" alt="Ilustración de cine al aire libre de noche" width="1279" height="720" loading="lazy" decoding="async"><figcaption>Imagen ilustrativa generada por IA</figcaption></figure>
           <div class="agenda-editorial-copy">
-            <small class="agenda-editorial-image-note">Imagen ilustrativa generada por IA</small>
             <span class="evento-tag">Gratis · Cine</span>
             <h4>Cine bajo las estrellas</h4>
             <p class="agenda-context">6, 13, 20 y 27 de enero · 20:30</p><p>Mercado Progreso · Balcarce 1625</p>
@@ -507,9 +586,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
           </div>
         </a><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/cine-bajo-las-estrellas-la-vida-de-chuck/" target="_blank" rel="noopener noreferrer">Agenda oficial del ciclo ↗</a></div></article>
 <article class="agenda-verified-card" data-agenda-card data-cost="free" data-dates="2027-01-07,2027-01-21" data-time="18:00–19:00"><a class="agenda-editorial-card" href="/noticias/detectives-de-lo-invisible-enero-2027">
-          <img src="/images/editorial/detectives-invisible-2027.webp" alt="Ilustración de taller artístico para chicos" width="1279" height="720" loading="lazy" decoding="async">
+          <figure class="agenda-thumb"><img src="/images/editorial/detectives-invisible-2027.webp" alt="Ilustración de taller artístico para chicos" width="1279" height="720" loading="lazy" decoding="async"><figcaption>Imagen ilustrativa generada por IA</figcaption></figure>
           <div class="agenda-editorial-copy">
-            <small class="agenda-editorial-image-note">Imagen ilustrativa generada por IA</small>
             <span class="evento-tag">Gratis · Familias</span>
             <h4>Detectives de lo invisible</h4>
             <p class="agenda-context">7 y 21 de enero · 18:00–19:00</p><p>CEC · Bv. Gálvez 1100 · 6 a 12 años</p>
