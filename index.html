@@ -4,6 +4,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f3d26">
 <script defer src="/pwa/app.js"></script>
+<script defer src="/agenda.js"></script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -137,6 +138,28 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .sec-link { font-size:0.7rem; color:var(--verde); font-weight:600; text-decoration:none; white-space:nowrap; }
 .divider { height:1px; background:var(--borde); margin:0 1.2rem; }
 .badge-live { display:inline-block; background:var(--dorado); color:var(--verde-oscuro); font-size:0.52rem; font-weight:700; letter-spacing:0.08em; padding:0.1rem 0.45rem; border-radius:100px; text-transform:uppercase; vertical-align:middle; margin-left:0.4rem; }
+
+
+.agenda-filter-bar{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0 .65rem}
+.agenda-filter{font-family:inherit;font-size:.78rem;font-weight:700;min-height:44px;border:1px solid #b9c7bd;background:white;color:var(--verde-oscuro);border-radius:22px;padding:.5rem .88rem;cursor:pointer}
+.agenda-filter[aria-pressed="true"]{background:var(--verde-oscuro);color:white;border-color:var(--verde-oscuro)}
+.agenda-filter:focus-visible,.agenda-verified-card a:focus-visible,.agenda-empty button:focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
+.agenda-filter-info{font-size:.8rem;color:#475a4e;line-height:1.55;margin:.35rem 0 .8rem}
+.agenda-verified-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:stretch}
+.agenda-verified-card{background:white;border:1px solid var(--borde);border-radius:14px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.agenda-verified-card[hidden],.agenda-empty[hidden],.agenda-filter-bar[hidden]{display:none!important}
+.agenda-verified-card .agenda-editorial-card{border:0;border-radius:0;flex:1}
+.agenda-verified-card .agenda-editorial-card:hover{box-shadow:none}
+.agenda-verified-card .agenda-editorial-copy{padding:.9rem 1rem;flex:1}
+.agenda-verified-card .agenda-editorial-copy h4{font-size:1rem;color:var(--verde-oscuro);margin:.22rem 0 .45rem;line-height:1.35}
+.agenda-verified-card .agenda-editorial-copy p{color:#48574e;font-size:.8rem;overflow-wrap:anywhere}
+.agenda-context{font-weight:700;color:#165135!important;display:block;min-height:1.2em}
+.agenda-sources{display:flex;gap:.45rem .9rem;flex-wrap:wrap;padding:.1rem 1rem .75rem;font-size:.73rem;line-height:1.4}
+.agenda-sources a{color:var(--verde-oscuro);font-weight:650;text-decoration:underline;text-underline-offset:2px;min-height:36px;display:inline-flex;align-items:center}
+.agenda-empty{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:1rem;line-height:1.5;margin-top:.8rem;font-size:.85rem}
+.agenda-empty p{margin:.5rem 0}.agenda-empty a{color:var(--verde);font-weight:700}
+.agenda-note{font-size:.76rem;color:#526359;line-height:1.5;margin:.85rem 0}
+@media(max-width:600px){.agenda-verified-grid{grid-template-columns:1fr}.agenda-filter{padding:.55rem .72rem}}
 
 /* EVENTOS */
 .eventos-list { display:flex; flex-direction:column; gap:0.65rem; }
@@ -448,34 +471,50 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       <a href="https://agenda.santafeciudad.gov.ar/eventos/" target="_blank" rel="noopener noreferrer" class="sec-link">Agenda municipal →</a>
     </div>
     <div class="agenda-editorial" aria-labelledby="agenda-enero-titulo">
-      <h3 id="agenda-enero-titulo">Agenda de verano: enero 2027</h3>
-      <p class="agenda-editorial-intro">Dos propuestas gratuitas con fechas y fuentes verificadas por Santa Fe Hoy el 30/12/2026.</p>
-      <div class="agenda-editorial-grid">
-        <a class="agenda-editorial-card" href="/noticias/cine-bajo-las-estrellas-enero-2027">
+      <h3 id="agenda-enero-titulo">Encontrá tu próximo plan</h3>
+      <p class="agenda-editorial-intro">Actividades con fecha, lugar y costo confirmados en sus fuentes, revisadas el <time datetime="2026-12-31">31/12/2026</time>. Confirmá posibles cambios antes de salir.</p>
+      <div class="agenda-filter-bar" id="agenda-filtros" role="group" aria-label="Filtrar agenda" hidden>
+        <button class="agenda-filter" type="button" data-agenda-mode="all" aria-pressed="true">Todas</button>
+        <button class="agenda-filter" type="button" data-agenda-mode="today" aria-pressed="false">Hoy</button>
+        <button class="agenda-filter" type="button" data-agenda-mode="weekend" aria-pressed="false">Este finde</button>
+        <button class="agenda-filter" type="button" id="agenda-gratis" aria-pressed="false">Gratis</button>
+      </div>
+      <p class="agenda-filter-info" id="agenda-resultados" role="status" aria-live="polite">Fechas y horarios anunciados en Santa Fe, Argentina.</p>
+      <p class="agenda-note">Este finde comprende viernes a domingo. Las muestras tienen horarios de visita habituales; el 31/12 y el 1/1 no se incluyen en el filtro por día si no confirmamos una apertura especial.</p>
+      <div class="agenda-verified-grid" id="agenda-tarjetas">
+<article class="agenda-verified-card" data-agenda-card data-cost="free" data-dates="2027-01-02" data-time="Desde las 21:00">
+      <div class="agenda-editorial-copy"><span class="evento-tag">Gratis · Música</span><h4>Festival Metalero</h4><p class="agenda-context">Sábado 2 de enero · desde las 21:00</p><p>Tribus Club de Arte · República de Siria 3500</p><p>Bandas de metal y tributos; continuación nocturna anunciada a las 23:59. Entrada libre y gratuita.</p></div><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/festival-metalero/" target="_blank" rel="noopener noreferrer">Ficha oficial ↗</a> <a href="https://agenda.santafeciudad.gov.ar/ubicaciones/tribus-club-de-arte/" target="_blank" rel="noopener noreferrer">Lugar y programación ↗</a></div></article>
+<article class="agenda-verified-card" data-agenda-card data-cost="free" data-dates="2027-01-03" data-time="Desde las 21:00">
+      <div class="agenda-editorial-copy"><span class="evento-tag">Gratis · Música</span><h4>Festival nacional</h4><p class="agenda-context">Domingo 3 de enero · desde las 21:00</p><p>Tribus Club de Arte · República de Siria 3500</p><p>Tributos a Skay, Viejas Locas y La Renga. Entrada libre y gratuita.</p></div><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/festival-nacional/" target="_blank" rel="noopener noreferrer">Ficha oficial ↗</a> <a href="https://agenda.santafeciudad.gov.ar/ubicaciones/tribus-club-de-arte/" target="_blank" rel="noopener noreferrer">Lugar y programación ↗</a></div></article>
+<article class="agenda-verified-card" data-agenda-card data-cost="free" data-start="2026-10-23" data-end="2027-02-07" data-days="0,3,4,5,6" data-time="17:00–20:00" data-exclude="2026-12-31,2027-01-01">
+      <div class="agenda-editorial-copy"><span class="evento-tag">Gratis · Muestra</span><h4>Andar la calle. Una sombra de hierba</h4><p class="agenda-context">Hasta el 7 de febrero · miércoles a domingos de 17:00–20:00</p><p>Centro Experimental del Color · Bv. Gálvez 1100</p><p>Instalación fotográfica de Aldana Mestre. Horario habitual; confirmar días especiales.</p></div><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/andar-la-calle-una-sombra-de-hierba-muestra/" target="_blank" rel="noopener noreferrer">Ficha oficial ↗</a> <a href="https://agenda.santafeciudad.gov.ar/ubicaciones/centro-experimental-del-color/" target="_blank" rel="noopener noreferrer">Lugar y programación ↗</a></div></article>
+<article class="agenda-verified-card" data-agenda-card data-cost="free" data-start="2026-11-28" data-end="2027-03-05" data-days="1,2,3,4,5" data-time="08:00–20:00" data-exclude="2026-12-31,2027-01-01">
+      <div class="agenda-editorial-copy"><span class="evento-tag">Gratis · Muestra</span><h4>LOS HIJOS, Tucumán veinte años después</h4><p class="agenda-context">Hasta el 5 de marzo · lunes a viernes de 08:00–20:00</p><p>Fotogalería Municipal · Primera Junta 2451</p><p>Ensayo fotográfico de Julio Pantoja. Horario habitual; confirmar días especiales.</p></div><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/los-hijos-tucuman-veinte-anos-despues-1996-2001-muestra/" target="_blank" rel="noopener noreferrer">Ficha oficial ↗</a> <a href="https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/fotogaleria/" target="_blank" rel="noopener noreferrer">Horario de la sala ↗</a></div></article>
+<article class="agenda-verified-card" data-agenda-card data-cost="free" data-start="2026-12-06" data-end="2027-02-19" data-days="1,2,3,4,5" data-time="09:00–12:00" data-exclude="2026-12-31,2027-01-01">
+      <div class="agenda-editorial-copy"><span class="evento-tag">Gratis · Muestra</span><h4>Río abajo</h4><p class="agenda-context">Hasta el 19 de febrero · lunes a viernes de 09:00–12:00</p><p>Casa Museo César López Claro · Piedras 7352</p><p>Exhibición de obras pictóricas y cerámicas del patrimonio local. Horario habitual; confirmar días especiales.</p></div><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/rio-abajo-muestra/" target="_blank" rel="noopener noreferrer">Ficha oficial ↗</a> <a href="https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/cesarlopezclaro/" target="_blank" rel="noopener noreferrer">Horario de la sala ↗</a></div></article>
+<article class="agenda-verified-card" data-agenda-card data-cost="free" data-dates="2027-01-06,2027-01-13,2027-01-20,2027-01-27" data-time="Desde las 20:30"><a class="agenda-editorial-card" href="/noticias/cine-bajo-las-estrellas-enero-2027">
           <img src="/images/editorial/cine-verano-2027.webp" alt="Ilustración de cine al aire libre de noche" width="1279" height="720" loading="lazy" decoding="async">
           <div class="agenda-editorial-copy">
             <small class="agenda-editorial-image-note">Imagen ilustrativa generada por IA</small>
             <span class="evento-tag">Gratis · Cine</span>
             <h4>Cine bajo las estrellas</h4>
-            <p>6, 13, 20 y 27 de enero · 20:30</p><p>Mercado Progreso · Balcarce 1625</p>
+            <p class="agenda-context">6, 13, 20 y 27 de enero · 20:30</p><p>Mercado Progreso · Balcarce 1625</p>
             <span class="agenda-editorial-read">Ver películas, horarios y fuentes →</span>
           </div>
-        </a>
-        <a class="agenda-editorial-card" href="/noticias/detectives-de-lo-invisible-enero-2027">
+        </a><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/cine-bajo-las-estrellas-la-vida-de-chuck/" target="_blank" rel="noopener noreferrer">Agenda oficial del ciclo ↗</a></div></article>
+<article class="agenda-verified-card" data-agenda-card data-cost="free" data-dates="2027-01-07,2027-01-21" data-time="18:00–19:00"><a class="agenda-editorial-card" href="/noticias/detectives-de-lo-invisible-enero-2027">
           <img src="/images/editorial/detectives-invisible-2027.webp" alt="Ilustración de taller artístico para chicos" width="1279" height="720" loading="lazy" decoding="async">
           <div class="agenda-editorial-copy">
             <small class="agenda-editorial-image-note">Imagen ilustrativa generada por IA</small>
             <span class="evento-tag">Gratis · Familias</span>
             <h4>Detectives de lo invisible</h4>
-            <p>7 y 21 de enero · 18:00–19:00</p><p>CEC · Bv. Gálvez 1100 · 6 a 12 años</p>
+            <p class="agenda-context">7 y 21 de enero · 18:00–19:00</p><p>CEC · Bv. Gálvez 1100 · 6 a 12 años</p>
             <span class="agenda-editorial-read">Ver detalles y fuentes →</span>
           </div>
-        </a>
+        </a><div class="agenda-sources"><a href="https://agenda.santafeciudad.gov.ar/evento/detectives-de-lo-invisible-2/" target="_blank" rel="noopener noreferrer">Agenda oficial del ciclo ↗</a></div></article>
       </div>
-    </div>
-    <h3 class="agenda-editorial-intro">Más publicaciones de turismo</h3>
-    <div class="eventos-list" id="eventos-container" aria-label="Publicaciones externas">
-      <div class="eventos-loading"><div class="spinner"></div>Cargando agenda...</div>
+      <div class="agenda-empty" id="agenda-vacia" hidden><strong>No tenemos actividades confirmadas para este filtro.</strong><p>Puede haber otras propuestas. Cambiá el filtro o mirá los planes de la ciudad.</p><button type="button" class="agenda-filter" id="agenda-restablecer">Ver todas</button><p><a href="#explorar">Explorá lugares y paseos</a> · <a href="https://agenda.santafeciudad.gov.ar/eventos/" target="_blank" rel="noopener noreferrer">Agenda municipal ↗</a></p></div>
+      <p class="agenda-note">Selección independiente, no exhaustiva. Los enlaces de cada ficha permiten verificar cambios, disponibilidad y condiciones. Los eventos sin horario o fecha verificable no se muestran como agenda vigente.</p>
     </div>
   </section>
 
@@ -733,32 +772,7 @@ async function cargarClima() {
 }
 cargarClima();
 
-// EVENTOS
-async function cargarEventos() {
-  const c = document.getElementById('eventos-container');
-  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-  try {
-    const hoyFecha = new Date();
-    hoyFecha.setHours(0,0,0,0);
-    const r = await fetch('https://www.santafe.tur.ar/wp-json/wp/v2/posts?per_page=20&_fields=id,title,date,link&orderby=date&order=desc');
-    if(!r.ok) throw new Error();
-    const posts = await r.json();
-    if(!posts?.length) throw new Error();
-    const futuros = posts.filter(p => new Date(p.date) >= hoyFecha);
-    if(!futuros.length) throw new Error();
-    c.innerHTML = futuros.slice(0,4).map(p => {
-      const f = new Date(p.date);
-      const titulo = (p.title?.rendered||'Evento').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n)).replace(/<[^>]+>/g,'');
-      return `<a href="${p.link}" target="_blank" class="evento-card">
-        <div class="evento-fecha"><div class="evento-dia">${f.getDate()}</div><div class="evento-mes">${meses[f.getMonth()]}</div></div>
-        <div class="evento-body"><span class="evento-tag">Publicación de turismo</span><div class="evento-nombre">${titulo}</div><div class="evento-lugar">📍 Santa Fe Capital</div></div>
-      </a>`;
-    }).join('');
-  } catch {
-    c.innerHTML = `<p style="font-size:0.8rem;color:var(--gris);text-align:center;padding:1rem 0;line-height:1.6">Para más actividades, consultá la información municipal.<br><a href="https://agenda.santafeciudad.gov.ar/eventos/" target="_blank" rel="noopener noreferrer" style="color:var(--verde)">Mirá los eventos vigentes en la agenda municipal →</a></p>`;
-  }
-}
-cargarEventos();
+// La agenda fechada se filtra localmente mediante agenda.js.
 
 // FADE UP
 const obs = new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('in');obs.unobserve(el.target);}}),{threshold:0.08});
