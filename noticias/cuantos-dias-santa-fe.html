@@ -98,6 +98,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
 </div>
 
 <div class="art-body">
+<figure class="sfh-foto-real" style="max-width:720px;margin:1rem auto;padding:0 0 .4rem;"><img src="/images/lugares/puente-colgante-titinicola-2017.webp" alt="Puente Colgante al atardecer" width="1280" height="853" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="font-size:.75rem;line-height:1.5;color:#42554b;margin-top:.35rem;">Foto real · 27/05/2017 · <a href="https://commons.wikimedia.org/wiki/File:Puente_colgante_Santa_Fe_1_atardecer.jpg" target="_blank" rel="noopener noreferrer">TitiNicola / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure>
   <p>Santa Fe Capital no es una ciudad que te agota de atracciones, pero tampoco se agota en un día. Tiene capas — el centro histórico, el río, la gastronomía, las islas — y cada una merece su tiempo. La respuesta honesta a cuántos días necesitás depende de qué tipo de viajero sos.</p>
 
   <h2>La respuesta corta</h2>
@@ -114,7 +115,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
     <div class="dia-items">
       <div class="dia-item"><span class="dia-hora">9:00</span>Desayuno en una cafetería del centro — medialunas y café con leche.</div>
       <div class="dia-item"><span class="dia-hora">10:00</span>Recorrido a pie por el centro histórico: Plaza 25 de Mayo, Catedral, Cabildo.</div>
-      <div class="dia-item"><span class="dia-hora">11:00</span>Manzana Jesuítica (entrada libre). El sitio más antiguo de la ciudad.</div>
+      <div class="dia-item"><span class="dia-hora">11:00</span>Manzana Jesuítica — consultá horarios, inscripción y cupos.</div>
       <div class="dia-item"><span class="dia-hora">13:00</span>Almuerzo — surubí a la parrilla en algún restaurante del centro o la costanera.</div>
       <div class="dia-item"><span class="dia-hora">15:30</span>Paseo por la Costanera Este. Si hace calor, esperá las 17 hs.</div>
       <div class="dia-item"><span class="dia-hora">18:00</span>Atardecer en la costanera — no te lo pierdas.</div>
@@ -140,7 +141,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
       <div class="dia-item"><span class="dia-hora">8:30</span>Excursión a las Islas del Paraná (reserva previa con Costalitoral u otro operador).</div>
       <div class="dia-item"><span class="dia-hora">11:00</span>Vuelta al centro. Visita al Mercado Norte — chipá y productos regionales.</div>
       <div class="dia-item"><span class="dia-hora">13:00</span>Almuerzo liviano.</div>
-      <div class="dia-item"><span class="dia-hora">15:00</span>Paseo de la Cervecería Santa Fe (reserva previa).</div>
+      <div class="dia-item" id="cerveceria-santa-fe" style="scroll-margin-top:85px"><span class="dia-hora">15:00</span>Paseo de la Cervecería Santa Fe (horario sugerido del itinerario, no confirmado). Calchines 1401. Visita gratuita con reserva previa, pantalón largo y calzado cerrado. <a href="https://paseodelacerveceria.com.ar/" target="_blank" rel="noopener noreferrer">Reservas y condiciones en el sitio de la cervecería</a>.</div>
       <div class="dia-item"><span class="dia-hora">18:00</span>Costanera para el último atardecer.</div>
       <div class="dia-item"><span class="dia-hora">20:00</span>Cena de despedida.</div>
     </div>
@@ -151,7 +152,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
   <div class="dia-card">
     <div class="dia-header"><span class="dia-num">DÍA 3</span><div class="dia-titulo">Exploración libre o alrededores</div></div>
     <div class="dia-items">
-      <div class="dia-item"><span class="dia-hora">9:00</span>Jardín Botánico (Gorriti 3900) — paseo guiado gratuito.</div>
+      <div class="dia-item"><span class="dia-hora">9:00</span>Jardín Botánico (Gorriti 3900) — consultá turnos y condiciones.</div>
       <div class="dia-item"><span class="dia-hora">11:00</span>Planetario y Museo del Espacio CODE — ideal para familias.</div>
       <div class="dia-item"><span class="dia-hora">13:00</span>Almuerzo en el barrio.</div>
       <div class="dia-item"><span class="dia-hora">15:00</span>Reserva Natural Urbana del Oeste o Reserva Ecológica UNL.</div>
@@ -212,46 +213,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
   <a href="../index.html#tips" class="nav-item"><span class="nav-icon">💡</span><span class="nav-label">Tips</span></a>
 </nav>
 
-<!-- Galería de imágenes Google Custom Search -->
-<div class="galeria-imagenes" style="margin:2rem 0;padding-bottom:5rem;">
-  <h3 style="font-family:'Playfair Display',serif;color:#0f3d26;margin-bottom:1rem;">Fotos del lugar</h3>
-  <div id="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;"></div>
-</div>
-<script>
-(function() {
-  var titulo = document.querySelector('.art-title') || document.querySelector('h1');
-  var query = titulo ? titulo.textContent.trim() : 'Santa Fe Argentina';
-  query = query + ' Santa Fe Argentina';
-  var url = 'https://sfh-images-proxy.totalcpa2021.workers.dev?q=' + encodeURIComponent(query);
-  fetch(url)
-    .then(function(r){ return r.json(); })
-    .then(function(data) {
-      var grid = document.getElementById('galeria-grid');
-      if (!data.items || !grid) return;
-      data.items.forEach(function(item) {
-        var a = document.createElement('a');
-        a.href = item.image.contextLink;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        var img = document.createElement('img');
-        img.src = item.link;
-        img.alt = item.title;
-        img.loading = 'lazy';
-        img.style.cssText = 'width:100%;height:160px;object-fit:cover;border-radius:8px;display:block;';
-        img.onerror = function(){ this.parentElement.parentElement.removeChild(this.parentElement); };
-        a.appendChild(img);
-        grid.appendChild(a);
-      });
-      if (grid.children.length === 0) {
-        document.querySelector('.galeria-imagenes').style.display = 'none';
-      }
-    })
-    .catch(function(){ 
-      var g = document.querySelector('.galeria-imagenes');
-      if (g) g.style.display = 'none';
-    });
-})();
-</script>
 </body>
 </html>
 

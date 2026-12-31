@@ -104,18 +104,18 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
   <div class="lugar-familia">
     <div class="lf-icon">🌿</div>
     <div class="lf-body">
-      <div class="lf-nombre">Jardín Botánico</div>
+      <div class="lf-nombre" id="jardin-botanico" style="scroll-margin-top:85px">Jardín Botánico</div>
       <div class="lf-edad">Todas las edades</div>
-      <div class="lf-desc">Visitas guiadas gratuitas. Los chicos disfrutan mucho el contacto con la naturaleza, los árboles y los espacios abiertos. Ideal para una mañana tranquila. Gorriti 3900.</div>
+      <div class="lf-desc">Vivero y espacio de educación ambiental en Gorriti 3900. Consultá por visitas y turnos antes de ir. <a href="https://santafeciudad.gov.ar/ambiente/viveros/" target="_blank" rel="noopener noreferrer">Viveros municipales</a> · <a href="mailto:botanico.parodi@santafeciudad.gov.ar">Consultar por correo</a>.</div>
     </div>
   </div>
 
   <div class="lugar-familia">
     <div class="lf-icon">🚀</div>
     <div class="lf-body">
-      <div class="lf-nombre">Planetario y Museo del Espacio CODE</div>
+      <div class="lf-nombre" id="planetario-code" style="scroll-margin-top:85px">Planetario y Museo del Espacio CODE</div>
       <div class="lf-edad">Mayores de 5 años</div>
-      <div class="lf-desc">Uno de los más modernos de la región. Proyecciones del cielo estrellado, exposiciones interactivas y observatorio. Los chicos salen hablando del espacio por días. Av. Almirante Brown 4998. Tel: 342 5001236.</div>
+      <div class="lf-desc">Planetario, observatorio y museo en Av. Almirante Brown 4998. La agenda municipal precedente indicó ingreso con costo: confirmá tarifa, horarios y condiciones vigentes. <a href="https://agenda.santafeciudad.gov.ar/wp-content/uploads/2026/03/MSF-AgendaSemanaSanta_Turismo-2026_vf.pdf" target="_blank" rel="noopener noreferrer">Información municipal de referencia, Semana Santa 2026</a>.</div>
     </div>
   </div>
 
@@ -124,7 +124,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
     <div class="lf-body">
       <div class="lf-nombre">Costanera Este</div>
       <div class="lf-edad">Todas las edades</div>
-      <div class="lf-desc">El paseo ribereño tiene espacios verdes, juegos y lugar para correr. Los chicos disfrutan ver los barcos y el río. Ideal al atardecer cuando baja el calor. Completamente gratuito.</div>
+      <div class="lf-desc">Paseo ribereño para disfrutar al aire libre. Respetá la cartelería, sectores habilitados y la prohibición de baño anunciada al comienzo de la temporada 2026–2027. <a href="/noticias/playa-santa-fe">Consultá la guía de playas y las fuentes.</a><figure class="sfh-foto-real" style="max-width:720px;margin:1rem auto;padding:0 0 .4rem;"><img src="/images/lugares/costanera-este-bugwarp-2022.webp" alt="Costanera Este de Santa Fe" width="1280" height="854" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="font-size:.75rem;line-height:1.5;color:#42554b;margin-top:.35rem;">Foto real · 14/08/2022 · <a href="https://commons.wikimedia.org/wiki/File:Costanera_Este_Santa_Fe_-_BugWarp.jpg" target="_blank" rel="noopener noreferrer">BugWarp / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure></div>
     </div>
   </div>
 
@@ -142,7 +142,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
     <div class="lf-body">
       <div class="lf-nombre">Manzana Jesuítica</div>
       <div class="lf-edad">Mayores de 8 años</div>
-      <div class="lf-desc">Entrada libre. La historia del edificio más antiguo del país es fascinante si se cuenta bien. Ideal para chicos en edad escolar que están estudiando historia argentina. San Martín 1540.</div>
+      <div class="lf-desc">El Colegio Inmaculada Concepción es el primer colegio jesuita del país. San Martín 1540. Consultá inscripción y cupos en la <a href="https://agenda.santafeciudad.gov.ar/manzana-jesuitica/" target="_blank" rel="noopener noreferrer">agenda municipal</a>.</div>
     </div>
   </div>
 
@@ -227,46 +227,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
   <a href="../index.html#tips" class="nav-item"><span class="nav-icon">💡</span><span class="nav-label">Tips</span></a>
 </nav>
 
-<!-- Galería de imágenes Google Custom Search -->
-<div class="galeria-imagenes" style="margin:2rem 0;padding-bottom:5rem;">
-  <h3 style="font-family:'Playfair Display',serif;color:#0f3d26;margin-bottom:1rem;">Fotos del lugar</h3>
-  <div id="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;"></div>
-</div>
-<script>
-(function() {
-  var titulo = document.querySelector('.art-title') || document.querySelector('h1');
-  var query = titulo ? titulo.textContent.trim() : 'Santa Fe Argentina';
-  query = query + ' Santa Fe Argentina';
-  var url = 'https://sfh-images-proxy.totalcpa2021.workers.dev?q=' + encodeURIComponent(query);
-  fetch(url)
-    .then(function(r){ return r.json(); })
-    .then(function(data) {
-      var grid = document.getElementById('galeria-grid');
-      if (!data.items || !grid) return;
-      data.items.forEach(function(item) {
-        var a = document.createElement('a');
-        a.href = item.image.contextLink;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        var img = document.createElement('img');
-        img.src = item.link;
-        img.alt = item.title;
-        img.loading = 'lazy';
-        img.style.cssText = 'width:100%;height:160px;object-fit:cover;border-radius:8px;display:block;';
-        img.onerror = function(){ this.parentElement.parentElement.removeChild(this.parentElement); };
-        a.appendChild(img);
-        grid.appendChild(a);
-      });
-      if (grid.children.length === 0) {
-        document.querySelector('.galeria-imagenes').style.display = 'none';
-      }
-    })
-    .catch(function(){ 
-      var g = document.querySelector('.galeria-imagenes');
-      if (g) g.style.display = 'none';
-    });
-})();
-</script>
 </body>
 </html>
 

@@ -124,6 +124,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
 <section class="section fade-up">
   <span class="sec-label">Los imperdibles</span>
   <h2 class="sec-title">Museos recomendados</h2>
+<article class="museo-card" id="manzana-jesuitica" style="scroll-margin-top:85px">
+<span class="museo-tag">Patrimonio</span><h3 class="museo-nombre">Manzana Jesuítica y Museo Colegio Inmaculada</h3><div class="museo-dir">📍 San Martín 1540</div>
+<p class="museo-desc">El conjunto reúne el Santuario Nuestra Señora de los Milagros, el Colegio Inmaculada Concepción y espacios museísticos. La agenda municipal publica visitas guiadas con inscripción y cupos limitados; confirmá disponibilidad antes de ir.</p><figure class="sfh-foto-real" style="max-width:720px;margin:1rem auto;padding:0 0 .4rem;"><img src="/images/lugares/colegio-inmaculada-alegsa-2008.webp" alt="Fachada del Colegio Inmaculada, Manzana Jesuítica" width="1280" height="960" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="font-size:.75rem;line-height:1.5;color:#42554b;margin-top:.35rem;">Foto real · 15/12/2008 · <a href="https://commons.wikimedia.org/wiki/File:Colegio_inmaculada.jpg" target="_blank" rel="noopener noreferrer">Alegsa / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure><p><a href="https://agenda.santafeciudad.gov.ar/manzana-jesuitica/" target="_blank" rel="noopener noreferrer">Agenda municipal: horarios e inscripción</a></p></article>
+<article class="museo-card" id="museo-constitucion" style="scroll-margin-top:85px">
+<span class="museo-tag">Historia</span><h3 class="museo-nombre">Museo de la Constitución Nacional</h3><div class="museo-dir">📍 Avenida Circunvalación y 1° de Mayo</div>
+<p class="museo-desc">El museo, inaugurado en 2018, explica la historia constitucional argentina. La Constitución de 1853 se sancionó en el antiguo Cabildo de Santa Fe, no en este edificio. La agenda municipal exige reserva a contingentes; para otras visitas consultá horarios y condiciones vigentes.</p><figure class="sfh-foto-real" style="max-width:720px;margin:1rem auto;padding:0 0 .4rem;"><img src="/images/lugares/museo-constitucion-marie-tenorio-2021.webp" alt="Fachada del Museo de la Constitución Nacional" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="font-size:.75rem;line-height:1.5;color:#42554b;margin-top:.35rem;">Foto real · 21/07/2021 · <a href="https://commons.wikimedia.org/wiki/File:Museo_de_la_Constituci%C3%B3n.jpg" target="_blank" rel="noopener noreferrer">Marie Tenorio / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure><p><a href="https://agenda.santafeciudad.gov.ar/museo-constitucion/" target="_blank" rel="noopener noreferrer">Agenda municipal: horarios y consultas</a> · <a href="tel:3424543383">342 4543383</a></p></article>
   <div class="museo-card">
     <span class="museo-tag">Historia</span>
     <div class="museo-nombre">Museo Histórico Provincial Brigadier Estanislao López</div>
@@ -208,46 +214,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
 </nav>
 <script>const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('in');obs.unobserve(el.target);}}),{threshold:0.08});document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));</script>
 
-<!-- Galería de imágenes Google Custom Search -->
-<div class="galeria-imagenes" style="margin:2rem 0;padding-bottom:5rem;">
-  <h3 style="font-family:'Playfair Display',serif;color:#0f3d26;margin-bottom:1rem;">Fotos del lugar</h3>
-  <div id="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;"></div>
-</div>
-<script>
-(function() {
-  var titulo = document.querySelector('.art-title') || document.querySelector('h1');
-  var query = titulo ? titulo.textContent.trim() : 'Santa Fe Argentina';
-  query = query + ' Santa Fe Argentina';
-  var url = 'https://sfh-images-proxy.totalcpa2021.workers.dev?q=' + encodeURIComponent(query);
-  fetch(url)
-    .then(function(r){ return r.json(); })
-    .then(function(data) {
-      var grid = document.getElementById('galeria-grid');
-      if (!data.items || !grid) return;
-      data.items.forEach(function(item) {
-        var a = document.createElement('a');
-        a.href = item.image.contextLink;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        var img = document.createElement('img');
-        img.src = item.link;
-        img.alt = item.title;
-        img.loading = 'lazy';
-        img.style.cssText = 'width:100%;height:160px;object-fit:cover;border-radius:8px;display:block;';
-        img.onerror = function(){ this.parentElement.parentElement.removeChild(this.parentElement); };
-        a.appendChild(img);
-        grid.appendChild(a);
-      });
-      if (grid.children.length === 0) {
-        document.querySelector('.galeria-imagenes').style.display = 'none';
-      }
-    })
-    .catch(function(){ 
-      var g = document.querySelector('.galeria-imagenes');
-      if (g) g.style.display = 'none';
-    });
-})();
-</script>
 </body>
 </html>
 

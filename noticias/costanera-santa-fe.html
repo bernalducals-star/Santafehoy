@@ -96,7 +96,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
 <div class="art-body">
   <p>La Costanera de Santa Fe Capital es el corazón del turismo y la vida social de la ciudad. Se extiende por varios kilómetros a orillas del Río Santa Fe y es considerada uno de los paseos ribereños más extensos del país. Gratuita, segura y activa durante todo el año, es la primera parada obligatoria para cualquier visitante.</p>
 
-  <h2>¿Qué es exactamente la Costanera de Santa Fe?</h2>
+  <figure class="sfh-foto-real" style="max-width:720px;margin:1rem auto;padding:0 0 .4rem;"><img src="/images/lugares/costanera-este-bugwarp-2022.webp" alt="Costanera Este de Santa Fe" width="1280" height="854" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="font-size:.75rem;line-height:1.5;color:#42554b;margin-top:.35rem;">Foto real · 14/08/2022 · <a href="https://commons.wikimedia.org/wiki/File:Costanera_Este_Santa_Fe_-_BugWarp.jpg" target="_blank" rel="noopener noreferrer">BugWarp / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure><div class="tip-box"><strong>Aviso de temporada 2026–2027:</strong> la Municipalidad anunció restricciones de baño en ambas costaneras. No ingreses al agua donde esté prohibido; verificá habilitación y cartelería el día de la visita. <a href="/noticias/playa-santa-fe">Guía de playas y fuentes</a> · <a href="https://santafe.mitelefe.com/informacion-general/temporada-de-verano-ratifican-la-prohibicion-de-banarse-en-las-costaneras-y-habilitan-el-parque-del-sur-pid2573469" target="_blank" rel="noopener noreferrer">Información del anuncio municipal</a></div><h2>¿Qué es exactamente la Costanera de Santa Fe?</h2>
   <p>En realidad hay dos costaneras en Santa Fe Capital, y es importante no confundirlas:</p>
 
   <div class="zona-card">
@@ -104,8 +104,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
     <div class="zona-desc">El paseo peatonal y vehicular con bares, restaurantes, espacios verdes y vista al Puente Colgante. Es la que todos conocen como "la costanera". Acá se concentra la vida nocturna y el turismo.</div>
   </div>
   <div class="zona-card">
-    <div class="zona-nombre">🌊 Costanera Baja — La salvaje</div>
-    <div class="zona-desc">Más allá de la Este, sobre el río real. Playones de arena, acceso directo al agua, menos infraestructura. La eligen los santafesinos que quieren el río de verdad, no el paseo decorado.</div>
+    <div class="zona-nombre">🌊 Costanera Oeste</div>
+    <div class="zona-desc">Paseo de la margen oeste de la laguna Setúbal, con lugares históricos y vistas al Puente Colgante. El programa municipal publica un recorrido autoguiado de 15 cuadras. <a href="https://santafeciudad.gov.ar/secretaria-de-produccion-y-empleo/turismo/mi-ciudad-como-turista/" target="_blank" rel="noopener noreferrer">Mapa y audioguía municipales</a>.</div>
   </div>
 
   <h2>Qué hacer en la Costanera Este</h2>
@@ -190,46 +190,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--arena);color:va
   <a href="../index.html#tips" class="nav-item"><span class="nav-icon">💡</span><span class="nav-label">Tips</span></a>
 </nav>
 
-<!-- Galería de imágenes Google Custom Search -->
-<div class="galeria-imagenes" style="margin:2rem 0;padding-bottom:5rem;">
-  <h3 style="font-family:'Playfair Display',serif;color:#0f3d26;margin-bottom:1rem;">Fotos del lugar</h3>
-  <div id="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;"></div>
-</div>
-<script>
-(function() {
-  var titulo = document.querySelector('.art-title') || document.querySelector('h1');
-  var query = titulo ? titulo.textContent.trim() : 'Santa Fe Argentina';
-  query = query + ' Santa Fe Argentina';
-  var url = 'https://sfh-images-proxy.totalcpa2021.workers.dev?q=' + encodeURIComponent(query);
-  fetch(url)
-    .then(function(r){ return r.json(); })
-    .then(function(data) {
-      var grid = document.getElementById('galeria-grid');
-      if (!data.items || !grid) return;
-      data.items.forEach(function(item) {
-        var a = document.createElement('a');
-        a.href = item.image.contextLink;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        var img = document.createElement('img');
-        img.src = item.link;
-        img.alt = item.title;
-        img.loading = 'lazy';
-        img.style.cssText = 'width:100%;height:160px;object-fit:cover;border-radius:8px;display:block;';
-        img.onerror = function(){ this.parentElement.parentElement.removeChild(this.parentElement); };
-        a.appendChild(img);
-        grid.appendChild(a);
-      });
-      if (grid.children.length === 0) {
-        document.querySelector('.galeria-imagenes').style.display = 'none';
-      }
-    })
-    .catch(function(){ 
-      var g = document.querySelector('.galeria-imagenes');
-      if (g) g.style.display = 'none';
-    });
-})();
-</script>
 </body>
 </html>
 
