@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f3d26">
+<script defer src="/pwa/app.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/pwa/apple-touch-icon-180.png">
 <title>Santa Fe Hoy · Guía Turística Digital</title>
+<link rel="canonical" href="https://santafehoy.ar/">
 <meta name="description" content="La guía turística digital de Santa Fe Capital. Eventos, restaurantes, excursiones y tips locales. Todo lo que pasa hoy en Santa Fe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -26,6 +31,15 @@
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--arena); color:var(--texto); overflow-x:hidden; }
+
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sfh-install{font-family:inherit}
+.sfh-install[hidden],#sfh-install-help[hidden]{display:none!important}
+.sfh-install:focus-visible,.nav-item:focus-visible,.hamburger:focus-visible,.menu-close:focus-visible{outline:3px solid #e8a020;outline-offset:4px}
+#sfh-install-help{position:relative;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);color:#fff;padding:.85rem 1rem;margin-top:.8rem;border-radius:12px;max-width:440px;line-height:1.6;font-size:.78rem}
+#sfh-install-help p+p{margin-top:.45rem}
+#sfh-install-help strong{color:#f5c85a}
 
 /* HEADER */
 .header {
@@ -261,7 +275,7 @@ body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--arena); colo
 .bottom-nav { position:fixed; bottom:0; left:0; right:0; background:var(--verde-oscuro); display:flex; padding:0.6rem 0 calc(0.6rem + env(safe-area-inset-bottom)); z-index:200; border-top:1px solid rgba(255,255,255,0.06); }
 .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:0.18rem; cursor:pointer; text-decoration:none; }
 .nav-icon { font-size:1.1rem; }
-.nav-label { font-size:0.52rem; letter-spacing:0.05em; text-transform:uppercase; color:rgba(255,255,255,0.28); font-weight:500; }
+.nav-label { font-size:0.52rem; letter-spacing:0.05em; text-transform:uppercase; color:rgba(255,255,255,0.82); font-weight:500; }
 .nav-item.active .nav-label { color:var(--dorado); }
 
 .main { padding-bottom:5.5rem; }
@@ -273,13 +287,13 @@ body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--arena); colo
 <body>
 
 <!-- OVERLAY -->
-<div class="menu-overlay" id="menuOverlay"></div>
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
 
 <!-- MENÚ DRAWER -->
-<div class="menu-drawer" id="menuDrawer">
+<div class="menu-drawer" id="menuDrawer" role="dialog" aria-label="Menú de navegación" aria-modal="true" aria-hidden="true" inert>
   <div class="menu-header">
     <div class="menu-logo"><span class="sf">Santa Fe </span><span class="hoy">Hoy</span></div>
-    <button class="menu-close" id="menuClose">✕</button>
+    <button class="menu-close" id="menuClose" type="button" aria-label="Cerrar menú">✕</button>
   </div>
   <div class="menu-cat">
     <div class="menu-cat-title">🗺️ Explorar</div>
@@ -343,7 +357,7 @@ body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--arena); colo
       <div class="logo-sub">Guía Turística Digital</div>
     </div>
   </a>
-  <button class="hamburger" id="menuBtn" aria-label="Menú">
+  <button class="hamburger" id="menuBtn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menuDrawer">
     <span></span><span></span><span></span>
   </button>
 </header>
@@ -360,6 +374,12 @@ body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--arena); colo
       <a href="#explorar" class="pill">🗺️ Explorar</a>
       <a href="#gastronomia" class="pill">🍽️ Comer</a>
       <a href="#tips" class="pill">💡 Tips</a>
+      <button id="sfh-install-button" class="pill sfh-install" type="button" aria-controls="sfh-install-help" aria-expanded="false" hidden>＋ Instalá Santa Fe Hoy</button>
+    </div>
+    <div id="sfh-install-help" hidden>
+      <p><strong>Android:</strong> abrí el menú del navegador (⋮) y elegí Instalar aplicación o Agregar a pantalla de inicio, si aparece.</p>
+      <p><strong>iPhone:</strong> en Safari, tocá Compartir y luego Agregar a inicio.</p>
+      <p><strong>Computadora:</strong> en Chrome o Edge, buscá el ícono de instalación de la barra de direcciones o la opción en el menú, si está disponible.</p>
     </div>
   </section>
 
@@ -700,13 +720,13 @@ body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--arena); colo
       <a href="/quienes-somos.html">Quiénes somos</a><a href="/contacto.html">Contacto</a>
       <a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a>
     </div>
-    <div class="footer-copy">© 2026 Santa Fe Hoy · santafehoy.ar</div>
+    <div class="footer-copy">© <span data-sfh-year>2027</span> Santa Fe Hoy · santafehoy.ar</div>
   </footer>
 
 </div>
 
-<nav class="bottom-nav">
-  <a href="#" class="nav-item active"><span class="nav-icon">🏠</span><span class="nav-label" style="color:var(--dorado)">Inicio</span></a>
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <a href="#" class="nav-item active" aria-current="location"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></a>
   <a href="#eventos" class="nav-item"><span class="nav-icon">📅</span><span class="nav-label">Agenda</span></a>
   <a href="#gastronomia" class="nav-item"><span class="nav-icon">🍽️</span><span class="nav-label">Comer</span></a>
   <a href="#tips" class="nav-item"><span class="nav-icon">💡</span><span class="nav-label">Tips</span></a>
@@ -717,16 +737,28 @@ body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--arena); colo
 async function cargarClima() {
   try {
     const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-31.633&longitude=-60.7&current_weather=true&hourly=relativehumidity_2m,windspeed_10m&timezone=America/Argentina/Buenos_Aires');
+    if (!r.ok) throw new Error('Clima no disponible');
     const d = await r.json();
     const cw = d.current_weather;
+    if (!cw || !Number.isFinite(cw.temperature) || !Number.isFinite(cw.windspeed)) throw new Error('Clima no disponible');
     const c = {0:'Despejado ☀️',1:'Casi despejado',2:'Parcialmente nublado ⛅',3:'Nublado ☁️',45:'Neblina 🌫️',61:'Lluvia leve 🌧️',63:'Lluvia 🌧️',80:'Lluvias 🌦️',95:'Tormenta ⛈️'};
     document.getElementById('clima-temp').textContent = Math.round(cw.temperature)+'°C';
     document.getElementById('clima-desc').textContent = c[cw.weathercode]||'Variable';
     document.getElementById('clima-viento').textContent = Math.round(cw.windspeed)+' km/h';
-    const h = new Date().getHours();
-    const hum = d.hourly?.relativehumidity_2m?.[h];
-    if(hum) document.getElementById('clima-hum').textContent = hum+'%';
-  } catch(e){ document.getElementById('clima-desc').textContent='Ver afuera 😄'; }
+    // API timestamps are already in Buenos Aires local time; use matching date + hour,
+    // not the visitor's local clock nor an assumed position in the hourly time series.
+    const apiHour = typeof cw.time === 'string' ? cw.time.slice(0,13) : '';
+    const h = /^\d{4}-\d{2}-\d{2}T\d{2}$/.test(apiHour)
+      ? (d.hourly?.time || []).findIndex(t => typeof t === 'string' && t.slice(0,13) === apiHour)
+      : -1;
+    const hum = h >= 0 ? d.hourly?.relativehumidity_2m?.[h] : undefined;
+    document.getElementById('clima-hum').textContent = Number.isFinite(hum) ? hum+'%' : '--%';
+  } catch(e){
+    document.getElementById('clima-temp').textContent='--°';
+    document.getElementById('clima-desc').textContent='Clima no disponible';
+    document.getElementById('clima-hum').textContent='--%';
+    document.getElementById('clima-viento').textContent='-- km/h';
+  }
 }
 cargarClima();
 
@@ -761,8 +793,39 @@ cargarEventos();
 const obs = new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('in');obs.unobserve(el.target);}}),{threshold:0.08});
 document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
 
-// SMOOTH SCROLL
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}}));
+// Native anchors retain hash/history and support href="#" without selector errors.
+const bottomLinks = [...document.querySelectorAll('.bottom-nav a')];
+const navSections = [
+  { link: bottomLinks[0], element: null },
+  { link: bottomLinks[1], element: document.getElementById('eventos') },
+  { link: bottomLinks[2], element: document.getElementById('gastronomia') },
+  { link: bottomLinks[3], element: document.getElementById('tips') }
+];
+function setActiveNav(link) {
+  for (const a of bottomLinks) {
+    a.classList.toggle('active', a === link);
+    if (a === link) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  }
+}
+function updateActiveNav() {
+  let current = navSections[0].link;
+  for (const section of navSections) {
+    if (section.element && section.element.getBoundingClientRect().top <= 82) current = section.link;
+  }
+  setActiveNav(current);
+}
+let navScrollPending = false;
+window.addEventListener('scroll', () => {
+  if (!navScrollPending) {
+    navScrollPending = true;
+    requestAnimationFrame(() => { updateActiveNav(); navScrollPending = false; });
+  }
+}, { passive:true });
+window.addEventListener('resize', updateActiveNav);
+window.addEventListener('hashchange', updateActiveNav);
+bottomLinks.forEach(a => a.addEventListener('click', () => setActiveNav(a)));
+updateActiveNav();
 
 // MENÚ HAMBURGUESA
 const menuBtn = document.getElementById('menuBtn');
@@ -770,21 +833,47 @@ const menuDrawer = document.getElementById('menuDrawer');
 const menuOverlay = document.getElementById('menuOverlay');
 const menuClose = document.getElementById('menuClose');
 
+const backgroundAreas = [document.querySelector('.header'), document.querySelector('.main'), document.querySelector('.bottom-nav')];
+let menuOpen = false;
 function openMenu() {
+  if (menuOpen) return;
+  menuOpen = true;
   menuBtn.classList.add('open');
+  menuBtn.setAttribute('aria-expanded', 'true');
+  menuDrawer.inert = false;
+  menuDrawer.setAttribute('aria-hidden', 'false');
   menuDrawer.classList.add('open');
   menuOverlay.classList.add('open');
   document.body.style.overflow = 'hidden';
+  menuClose.focus();
+  backgroundAreas.forEach(area => { area.inert = true; });
 }
 function closeMenu() {
+  if (!menuOpen) return;
+  menuOpen = false;
+  backgroundAreas.forEach(area => { area.inert = false; });
   menuBtn.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.focus();
   menuDrawer.classList.remove('open');
+  menuDrawer.inert = true;
+  menuDrawer.setAttribute('aria-hidden', 'true');
   menuOverlay.classList.remove('open');
   document.body.style.overflow = '';
 }
 menuBtn.addEventListener('click', openMenu);
 menuClose.addEventListener('click', closeMenu);
 menuOverlay.addEventListener('click', closeMenu);
+document.addEventListener('keydown', event => {
+  if (!menuOpen) return;
+  if (event.key === 'Escape') { event.preventDefault(); closeMenu(); return; }
+  if (event.key !== 'Tab') return;
+  const focusables = [...menuDrawer.querySelectorAll('a[href],button:not([disabled])')];
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
 </script>
 </body>
 </html>
