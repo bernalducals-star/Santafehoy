@@ -41,6 +41,17 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 #sfh-install-help p+p{margin-top:.45rem}
 #sfh-install-help strong{color:#f5c85a}
 
+
+.sfh-guide-box{position:relative;z-index:1;margin-top:1rem;padding:1rem;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);border-radius:12px;max-width:480px}
+.sfh-guide-box p{font-size:.8rem;line-height:1.5;margin:.35rem 0;color:#fff}
+.sfh-guide-box strong{color:#f5c85a}
+.sfh-guide-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.sfh-guide-actions button,.sfh-guide-actions a{font:inherit;font-size:.8rem;font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:24px;border:0;padding:.65rem .9rem;cursor:pointer}
+.sfh-guide-actions button{background:#f5c85a;color:#183d29}.sfh-guide-actions a{background:#fff;color:#183d29}
+.sfh-guide-actions [hidden],.sfh-guide-box[hidden]{display:none!important}
+.sfh-guide-actions button:disabled{opacity:.7;cursor:wait}
+.sfh-offline-page .main>*:not(.hero),.sfh-offline-page .hero-pills,.sfh-offline-page .hero-eyebrow,.sfh-offline-page .hero>h1,.sfh-offline-page .hero-desc{display:none!important}
+
 /* HEADER */
 .header {
   position:sticky; top:0; z-index:200;
@@ -400,6 +411,16 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       <p><strong>iPhone:</strong> en Safari, tocá Compartir y luego Agregar a inicio.</p>
       <p><strong>Computadora:</strong> en Chrome o Edge, buscá el ícono de instalación de la barra de direcciones o la opción en el menú, si está disponible.</p>
     </div>
+    <aside class="sfh-guide-box" id="sfh-guide-box" hidden aria-label="Guía sin conexión">
+      <strong>Viajes sin señal</strong>
+      <p>Guardá los lugares, paseos y fotos reales de Santa Fe antes de salir. No hace falta instalar la app para descargar la guía.</p>
+      <div class="sfh-guide-actions">
+        <button id="sfh-guide-download" type="button">↓ Guardar guía sin conexión</button>
+        <a id="sfh-guide-open" href="/pwa/guia-sin-conexion.html" hidden>Abrir guía guardada</a>
+      </div>
+      <p id="sfh-guide-status" role="status" aria-live="polite">Menos de 2 MB. La agenda, el clima, los mapas externos y WhatsApp necesitan internet.</p>
+      <a id="sfh-guide-retry" class="pill" href="/" hidden>Volver a la web en vivo</a>
+    </aside>
   </section>
 
   <!-- CLIMA -->
