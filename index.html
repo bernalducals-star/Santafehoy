@@ -188,6 +188,25 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .lugar-btn.wa { background:#25D366; color:white; }
 .lugar-btn.maps { background:rgba(26,92,58,0.1); color:var(--verde); }
 
+
+/* Lugares: enlace principal estirado y controles independientes */
+.lugar-card{position:relative;align-items:stretch}
+.lugar-card:hover{transform:none;box-shadow:var(--sombra)}
+.lugar-card:focus-within{outline:3px solid var(--verde);outline-offset:2px}
+.lugar-body{min-width:0}
+.lugar-link{color:var(--verde-oscuro);text-decoration:underline;text-underline-offset:3px}
+.lugar-link::after{content:"";position:absolute;inset:0;z-index:1}
+.lugar-contacto a,.lugar-card figcaption a{position:relative;z-index:2}
+.lugar-btn{min-height:44px;line-height:1.2}
+.lugar-meta{color:#5d6b64}
+.lugar-card .sfh-foto-real{margin:.8rem 0 .4rem;max-width:300px}
+.lugar-card .sfh-foto-real img{display:block;width:100%;height:auto;border-radius:10px}
+.lugar-card .sfh-foto-real figcaption{color:#42554b;font-size:.7rem;line-height:1.4;margin-top:.3rem}
+.paseo-item{color:var(--texto);text-decoration:none;border:1px solid var(--borde);min-height:60px}
+.paseo-item:hover,.paseo-item:focus-visible{box-shadow:var(--sombra);outline:2px solid var(--verde);outline-offset:2px}
+.paseo-item::after{content:"→";margin-left:auto;color:var(--verde);font-weight:700}
+@media(min-width:850px){.lugares-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.lugar-card .sfh-foto-real{max-width:none}.lugar-card .sfh-foto-real img{max-height:230px;object-fit:contain;background:#f1f3f0}}
+
 /* BANNER AFILIADO COSTALITORAL */
 .banner-costalitoral {
   margin:0 1.2rem 1.5rem;
@@ -517,77 +536,14 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       <div><span class="sec-label">Con datos reales</span><h2 class="sec-title">No te podés ir sin ver</h2></div>
     </div>
     <div class="lugares-list">
-
-      <div class="lugar-card">
-        <div class="lugar-acento gold"></div>
-        <div class="lugar-body">
-          <span class="lugar-badge destac">⭐ Imperdible</span>
-          <div class="lugar-nombre">Manzana Jesuítica</div>
-          <div class="lugar-desc">Sitio histórico, museo y colegio jesuita más antiguo del país. Patrimonio inigualable, entrada libre y gratuita.</div>
-          <div class="lugar-meta"><span>📍 San Martín 1540</span><span>🕐 Entrada libre</span></div>
-          <div class="lugar-contacto">
-            <a href="https://maps.google.com/?q=Manzana+Jesuitica+Santa+Fe+Argentina" target="_blank" class="lugar-btn maps">📍 Ver en mapa</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="lugar-card">
-        <div class="lugar-acento dark"></div>
-        <div class="lugar-body">
-          <span class="lugar-badge">Historia</span>
-          <div class="lugar-nombre">Museo de la Constitución</div>
-          <div class="lugar-desc">Donde se sancionó la Constitución Nacional Argentina en 1853. Visitas con turno previo.</div>
-          <div class="lugar-meta"><span>📍 Av. Circunvalación y 1° de Mayo</span></div>
-          <div class="lugar-contacto">
-            <a href="tel:3425118351" class="lugar-btn maps">📞 342 5118351</a>
-            <a href="https://maps.google.com/?q=Museo+Constitucion+Santa+Fe+Argentina" target="_blank" class="lugar-btn maps">📍 Mapa</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="lugar-card">
-        <div class="lugar-acento"></div>
-        <div class="lugar-body">
-          <span class="lugar-badge">Naturaleza</span>
-          <div class="lugar-nombre">Jardín Botánico</div>
-          <div class="lugar-desc">Visitas guiadas gratuitas. Ideal para ir con chicos o descansar del centro.</div>
-          <div class="lugar-meta"><span>📍 Gorriti 3900</span><span>🕐 Gratuito</span></div>
-          <div class="lugar-contacto">
-            <a href="tel:3424578410" class="lugar-btn maps">📞 342 4578410</a>
-            <a href="https://maps.google.com/?q=Jardin+Botanico+Santa+Fe+Argentina" target="_blank" class="lugar-btn maps">📍 Mapa</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="lugar-card">
-        <div class="lugar-acento gold"></div>
-        <div class="lugar-body">
-          <span class="lugar-badge destac">⭐ Único</span>
-          <div class="lugar-nombre">Paseo de la Cervecería Santa Fe</div>
-          <div class="lugar-desc">Recorrido por la fábrica de la cerveza más icónica del litoral. Una experiencia que sorprende.</div>
-          <div class="lugar-meta"><span>📍 Calchines 1401</span></div>
-          <div class="lugar-contacto">
-            <a href="tel:3426123666" class="lugar-btn maps">📞 342 6123666</a>
-            <a href="https://maps.google.com/?q=Cerveceria+Santa+Fe+Calchines" target="_blank" class="lugar-btn maps">📍 Mapa</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="lugar-card">
-        <div class="lugar-acento"></div>
-        <div class="lugar-body">
-          <span class="lugar-badge">Ciencia</span>
-          <div class="lugar-nombre">Planetario y Museo del Espacio CODE</div>
-          <div class="lugar-desc">Visitas guiadas, observatorio y museo interactivo. Perfecto para familias.</div>
-          <div class="lugar-meta"><span>📍 Av. Almirante Brown 4998</span></div>
-          <div class="lugar-contacto">
-            <a href="tel:3425001236" class="lugar-btn maps">📞 342 5001236</a>
-            <a href="https://maps.google.com/?q=Planetario+Santa+Fe+Argentina" target="_blank" class="lugar-btn maps">📍 Mapa</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+<article class="lugar-card"><div class="lugar-acento gold" aria-hidden="true"></div><div class="lugar-body"><span class="lugar-badge">⭐ Patrimonio</span><h3 class="lugar-nombre"><a class="lugar-link" href="/noticias/museos-santa-fe#manzana-jesuitica">Manzana Jesuítica →</a></h3><div class="lugar-desc">Primer colegio jesuita del país, museo y santuario. Visitas guiadas con inscripción.</div><div class="lugar-meta">📍 San Martín 1540 · Consultá cupos y horarios</div><figure class="sfh-foto-real"><img src="/images/lugares/colegio-inmaculada-alegsa-2008.webp" alt="Fachada del Colegio Inmaculada, Manzana Jesuítica" width="1280" height="960" loading="lazy" decoding="async"><figcaption>Foto real · 15/12/2008 · <a href="https://commons.wikimedia.org/wiki/File:Colegio_inmaculada.jpg" target="_blank" rel="noopener noreferrer">Alegsa / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure><div class="lugar-contacto"><a href="https://maps.google.com/?q=Manzana+Jesuitica+Santa+Fe+Argentina" target="_blank" rel="noopener noreferrer" class="lugar-btn maps">📍 Mapa</a></div></div></article>
+<article class="lugar-card"><div class="lugar-acento dark" aria-hidden="true"></div><div class="lugar-body"><span class="lugar-badge">Historia</span><h3 class="lugar-nombre"><a class="lugar-link" href="/noticias/museos-santa-fe#museo-constitucion">Museo de la Constitución →</a></h3><div class="lugar-desc">Museo que recorre la historia constitucional argentina. Los contingentes deben reservar.</div><div class="lugar-meta">📍 Av. Circunvalación y 1° de Mayo</div><figure class="sfh-foto-real"><img src="/images/lugares/museo-constitucion-marie-tenorio-2021.webp" alt="Fachada del Museo de la Constitución Nacional" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Foto real · 21/07/2021 · <a href="https://commons.wikimedia.org/wiki/File:Museo_de_la_Constituci%C3%B3n.jpg" target="_blank" rel="noopener noreferrer">Marie Tenorio / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure><div class="lugar-contacto"><a href="tel:3424543383" class="lugar-btn maps">📞 342 4543383</a><a href="https://maps.google.com/?q=Museo+Constitucion+Santa+Fe+Argentina" target="_blank" rel="noopener noreferrer" class="lugar-btn maps">📍 Mapa</a></div></div></article>
+<article class="lugar-card"><div class="lugar-acento " aria-hidden="true"></div><div class="lugar-body"><span class="lugar-badge">Naturaleza</span><h3 class="lugar-nombre"><a class="lugar-link" href="/noticias/costanera-santa-fe">Costanera Oeste →</a></h3><div class="lugar-desc">Paseo ribereño y vistas a la laguna Setúbal. Disfrutá desde sectores habilitados.</div><div class="lugar-meta">📍 Costanera Oeste · Paseo sin baño</div><figure class="sfh-foto-real"><img src="/images/lugares/costanera-oeste-elgurucesar-2019.webp" alt="Cartel de letras Santa Fe junto a la Costanera Oeste" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Costanera Oeste · Foto real · 06/08/2019 · <a href="https://commons.wikimedia.org/wiki/File:Santa_Fe,_Argentina_2019_(letras).jpg" target="_blank" rel="noopener noreferrer">ElGuruCesar / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure><div class="lugar-contacto"><a href="https://maps.google.com/?q=Costanera+Oeste+Santa+Fe+Argentina" target="_blank" rel="noopener noreferrer" class="lugar-btn maps">📍 Mapa</a></div></div></article>
+<article class="lugar-card"><div class="lugar-acento gold" aria-hidden="true"></div><div class="lugar-body"><span class="lugar-badge">⭐ Patrimonio</span><h3 class="lugar-nombre"><a class="lugar-link" href="/noticias/puente-colgante-santa-fe">Puente Colgante →</a></h3><div class="lugar-desc">El símbolo que conecta las dos orillas de la laguna Setúbal.</div><div class="lugar-meta">📍 Accesos por ambas costaneras</div><figure class="sfh-foto-real"><img src="/images/lugares/puente-colgante-titinicola-2017.webp" alt="Puente Colgante al atardecer" width="1280" height="853" loading="lazy" decoding="async"><figcaption>Foto real · 27/05/2017 · <a href="https://commons.wikimedia.org/wiki/File:Puente_colgante_Santa_Fe_1_atardecer.jpg" target="_blank" rel="noopener noreferrer">TitiNicola / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Adaptada a WebP, sin recorte.</figcaption></figure><div class="lugar-contacto"><a href="https://maps.google.com/?q=Puente+Colgante+Santa+Fe+Argentina" target="_blank" rel="noopener noreferrer" class="lugar-btn maps">📍 Mapa</a></div></div></article>
+<article class="lugar-card"><div class="lugar-acento " aria-hidden="true"></div><div class="lugar-body"><span class="lugar-badge">Naturaleza</span><h3 class="lugar-nombre"><a class="lugar-link" href="/noticias/santa-fe-con-chicos#jardin-botanico">Jardín Botánico →</a></h3><div class="lugar-desc">Espacio de educación ambiental y viveros. Consultá disponibilidad de visitas.</div><div class="lugar-meta">📍 Gorriti 3900</div><div class="lugar-contacto"><a href="https://maps.google.com/?q=Jardin+Botanico+Santa+Fe+Argentina" target="_blank" rel="noopener noreferrer" class="lugar-btn maps">📍 Mapa</a></div></div></article>
+<article class="lugar-card"><div class="lugar-acento gold" aria-hidden="true"></div><div class="lugar-body"><span class="lugar-badge">⭐ Experiencia</span><h3 class="lugar-nombre"><a class="lugar-link" href="/noticias/cuantos-dias-santa-fe#cerveceria-santa-fe">Paseo de la Cervecería Santa Fe →</a></h3><div class="lugar-desc">Visita gratuita a la cervecería, con reserva previa.</div><div class="lugar-meta">📍 Calchines 1401</div><div class="lugar-contacto"><a href="https://maps.google.com/?q=Cerveceria+Santa+Fe+Calchines" target="_blank" rel="noopener noreferrer" class="lugar-btn maps">📍 Mapa</a></div></div></article>
+<article class="lugar-card"><div class="lugar-acento " aria-hidden="true"></div><div class="lugar-body"><span class="lugar-badge">Ciencia</span><h3 class="lugar-nombre"><a class="lugar-link" href="/noticias/santa-fe-con-chicos#planetario-code">Planetario y Museo del Espacio CODE →</a></h3><div class="lugar-desc">Observatorio, museo y planetario. Consultá horario, tarifa y condiciones de acceso.</div><div class="lugar-meta">📍 Av. Almirante Brown 4998</div><div class="lugar-contacto"><a href="https://maps.google.com/?q=Planetario+Santa+Fe+Argentina" target="_blank" rel="noopener noreferrer" class="lugar-btn maps">📍 Mapa</a></div></div></article>
+</div>
   </section>
 
   <div class="divider"></div>
@@ -595,22 +551,16 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
   <!-- PASEOS GUIADOS GOBIERNO -->
   <section class="section fade-up">
     <div class="sec-header">
-      <div><span class="sec-label">Gratuitos</span><h2 class="sec-title">Paseos turísticos</h2></div>
+      <div><span class="sec-label">Recorridos por la ciudad</span><h2 class="sec-title">Paseos turísticos</h2></div>
     </div>
     <div class="paseos-list">
-      <div class="paseo-item"><span class="paseo-icon">🚶</span><div><div class="paseo-nombre">Paseo Peatonal</div><div class="paseo-info">Guiado y gratuito · Centro histórico</div></div></div>
-      <div class="paseo-item"><span class="paseo-icon">🌳</span><div><div class="paseo-nombre">Paseo Boulevard</div><div class="paseo-info">Guiado y gratuito · Bulevar Gálvez</div></div></div>
-      <div class="paseo-item"><span class="paseo-icon">⛪</span><div><div class="paseo-nombre">Casco Histórico</div><div class="paseo-info">Guiado y gratuito · Desde Plaza 25 de Mayo</div></div></div>
-      <div class="paseo-item"><span class="paseo-icon">⛵</span><div><div class="paseo-nombre">Paseo del Puerto</div><div class="paseo-info">Guiado y gratuito · Dique 1</div></div></div>
-      <div class="paseo-item"><span class="paseo-icon">🌅</span><div><div class="paseo-nombre">Paseo Costanera</div><div class="paseo-info">Guiado y gratuito · Costanera Este</div></div></div>
-      <div class="paseo-item">
-        <span class="paseo-icon">🚌</span>
-        <div>
-          <div class="paseo-nombre">Bus Turístico</div>
-          <div class="paseo-info">Sale del Dique 1 · Reservas: 342 4454567</div>
-        </div>
-      </div>
-    </div>
+<a class="paseo-item" href="/noticias/que-hacer-santa-fe#peatonal"><span class="paseo-icon" aria-hidden="true">🚶</span><div><div class="paseo-nombre">Paseo Peatonal</div><div class="paseo-info">Circuito autoguiado · 6 cuadras</div></div></a>
+<a class="paseo-item" href="/noticias/que-hacer-santa-fe#boulevard"><span class="paseo-icon" aria-hidden="true">🌳</span><div><div class="paseo-nombre">Paseo Boulevard</div><div class="paseo-info">Circuito autoguiado · 8 cuadras</div></div></a>
+<a class="paseo-item" href="/noticias/que-hacer-santa-fe#casco-historico"><span class="paseo-icon" aria-hidden="true">⛪</span><div><div class="paseo-nombre">Casco Histórico</div><div class="paseo-info">Circuito autoguiado · Plaza 25 de Mayo</div></div></a>
+<a class="paseo-item" href="/noticias/que-hacer-santa-fe#puerto"><span class="paseo-icon" aria-hidden="true">⛵</span><div><div class="paseo-nombre">Paseo del Puerto</div><div class="paseo-info">Circuito autoguiado · 25 cuadras</div></div></a>
+<a class="paseo-item" href="/noticias/que-hacer-santa-fe#costanera-oeste"><span class="paseo-icon" aria-hidden="true">🌅</span><div><div class="paseo-nombre">Paseo Costanera</div><div class="paseo-info">Circuito autoguiado · Costanera Oeste</div></div></a>
+<a class="paseo-item" href="/noticias/que-hacer-santa-fe#bus-turistico"><span class="paseo-icon" aria-hidden="true">🚌</span><div><div class="paseo-nombre">Bus Turístico</div><div class="paseo-info">Con costo · Consultá tarifa y salida</div></div></a>
+</div>
   </section>
 
   <div class="divider"></div>
